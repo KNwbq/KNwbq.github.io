@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Binquan Wu - PhD Student @ SCUT</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --accent: #4361ee;
+            --accent-light: #eef0ff;
+            --text: #2d2d2d;
+            --text-secondary: #6b7280;
+            --border: #e5e7eb;
+            --bg: #ffffff;
+            --bg-alt: #f9fafb;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.08), 0 4px 6px -2px rgba(0,0,0,0.04);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255,255,255,0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            padding: 0 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 64px;
+        }
+
+        .nav-brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero */
+        .hero {
+            padding: 140px 2rem 80px;
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text .subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            font-weight: 400;
+        }
+
+        .hero-text .bio {
+            font-size: 1rem;
+            color: var(--text);
+            line-height: 1.8;
+            max-width: 560px;
+        }
+
+        .hero-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), #7c3aed);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            font-weight: 700;
+            flex-shrink: 0;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            padding: 0.5rem 1rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            transition: all 0.2s;
+        }
+
+        .contact-links a:hover {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Sections */
+        section {
+            padding: 60px 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 28px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.25rem;
+            transition: box-shadow 0.2s, transform 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .card-meta {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .card-subtitle {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .card-body {
+            font-size: 0.92rem;
+            color: var(--text);
+            line-height: 1.75;
+        }
+
+        .card-body ul {
+            padding-left: 1.2rem;
+        }
+
+        .card-body li {
+            margin-bottom: 0.4rem;
+        }
+
+        /* Publication specific */
+        .pub-card {
+            position: relative;
+            padding-left: 2.5rem;
+        }
+
+        .pub-card::before {
+            content: '';
+            position: absolute;
+            left: 1.5rem;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .pub-card .card {
+            position: relative;
+        }
+
+        .pub-card .card::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 1.8rem;
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .pub-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 0.3rem;
+            line-height: 1.5;
+        }
+
+        .pub-venue {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.02em;
+        }
+
+        .badge-ccfa {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .badge-q1 {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .badge-accepted {
+            background: #dbeafe;
+            color: #2563eb;
+        }
+
+        .badge-review {
+            background: #f3e8ff;
+            color: #7c3aed;
+        }
+
+        .pub-desc {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-top: 0.5rem;
+        }
+
+        .pub-author {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.3rem;
+        }
+
+        .pub-author strong {
+            color: var(--accent);
+        }
+
+        /* Awards */
+        .awards-list {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .award-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1rem 1.5rem;
+            background: var(--bg-alt);
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+        }
+
+        .award-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .award-text {
+            font-size: 0.92rem;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 3rem 2rem;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border);
+            margin-top: 2rem;
+        }
+
+        /* Research interests */
+        .research-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .research-tag {
+            padding: 0.4rem 0.9rem;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 20px;
+            font-size: 0.82rem;
+            font-weight: 500;
+        }
+
+        /* Mobile */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column-reverse;
+                text-align: center;
+                gap: 2rem;
+                padding-top: 100px;
+            }
+
+            .hero-text h1 {
+                font-size: 2rem;
+            }
+
+            .hero-text .bio {
+                max-width: 100%;
+            }
+
+            .contact-links {
+                justify-content: center;
+            }
+
+            .hero-avatar {
+                width: 150px;
+                height: 150px;
+                font-size: 3rem;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            .nav-links a {
+                font-size: 0.82rem;
+            }
+
+            .card-header {
+                flex-direction: column;
+            }
+
+            .pub-card {
+                padding-left: 1.5rem;
+            }
+        }
+
+        /* Scroll animation */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-inner">
+            <a href="#" class="nav-brand">Binquan Wu</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#publications">Publications</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#awards">Awards</a></li>
+                <li><a href="#service">Service</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero" id="about">
+        <div class="hero-text">
+            <h1>Binquan Wu</h1>
+            <p class="subtitle">Ph.D. Student in Computer Science @ SCUT</p>
+            <p class="bio">
+                I am a Ph.D. student at <strong>South China University of Technology (SCUT)</strong>, 
+                specializing in recommender systems. My research focuses on sequential recommendation, 
+                generative recommendation, contrastive learning, multi-behavior modeling, 
+                out-of-distribution generalization, and controllable recommendation.
+            </p>
+            <div class="research-tags">
+                <span class="research-tag">Sequential Recommendation</span>
+                <span class="research-tag">Generative Recommendation</span>
+                <span class="research-tag">Contrastive Learning</span>
+                <span class="research-tag">Multi-behavior Modeling</span>
+                <span class="research-tag">OOD Generalization</span>
+                <span class="research-tag">Controllable Recommendation</span>
+            </div>
+            <div class="contact-links">
+                <a href="mailto:cskyun_ng@mail.scut.edu.cn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                    cskyun_ng@mail.scut.edu.cn
+                </a>
+                <a href="tel:+8613202809385">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                    (+86) 132-028-09385
+                </a>
+            </div>
+        </div>
+        <div class="hero-avatar">BW</div>
+    </header>
+
+    <!-- Education -->
+    <section id="education" class="fade-in">
+        <h2 class="section-title">Education</h2>
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">South China University of Technology (SCUT)</div>
+                <span class="card-meta">2023 - 2027</span>
+            </div>
+            <div class="card-subtitle">Ph.D. in Computer Science and Technology</div>
+            <div class="card-body">
+                <p>Research areas: Sequential Recommendation, Generative Recommendation, Contrastive Learning, Multi-behavior Modeling, OOD Generalization, and Controllable Recommendation.</p>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">South China University of Technology (SCUT)</div>
+                <span class="card-meta">2019 - 2023</span>
+            </div>
+            <div class="card-subtitle">B.Eng. in Computer Science and Technology (English Innovation Class)</div>
+            <div class="card-body">
+                <p>Core courses: Mathematical Analysis, Linear Algebra, Probability Theory, Discrete Mathematics, Data Structures & Algorithms, etc.</p>
+                <p><strong>GPA: 3.94 / 4.0</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Publications -->
+    <section id="publications" class="fade-in">
+        <h2 class="section-title">Publications</h2>
+        
+        <div class="pub-card">
+            <div class="card">
+                <div class="pub-title">Rethinking Contrastive Learning for Sequential Recommendation with Interest Uncertainty</div>
+                <div class="pub-author"><strong>Binquan Wu (First Author)</strong></div>
+                <div class="pub-venue">
+                    <span class="badge badge-ccfa">CCF-A</span>
+                    <span class="badge badge-accepted">KDD 2026 - Accepted</span>
+                </div>
+                <p class="pub-desc">
+                    Existing contrastive learning methods often overlook individual user differences. We introduce interest entropy to quantify the semantic drift characteristics of different user behavior sequences during data augmentation, revealing how existing alignment mechanisms exacerbate semantic bias across users. We propose an interest-entropy-guided retrieval-augmented contrastive learning framework to effectively mitigate these issues.
+                </p>
+            </div>
+        </div>
+
+        <div class="pub-card">
+            <div class="card">
+                <div class="pub-title">Multi-Behavior Sequential Recommendation with Multi-Interest Self-Supervised Learning</div>
+                <div class="pub-author"><strong>Binquan Wu (First Author)</strong></div>
+                <div class="pub-venue">
+                    <span class="badge badge-ccfa">CCF-A</span>
+                    <span class="badge badge-accepted">ICDE 2024 - Accepted</span>
+                </div>
+                <p class="pub-desc">
+                    Addressing weak behavior-semantic awareness and heterogeneous behavior optimization challenges in multi-behavior sequential recommendation. We enhance behavior-semantic capture through multi-interest and multi-behavior collaborative modeling, and design an item-behavior cross-attention network with behavior-aware training tasks to accelerate model convergence.
+                </p>
+            </div>
+        </div>
+
+        <div class="pub-card">
+            <div class="card">
+                <div class="pub-title">Unifying Behavior Modeling and Semantic Generation for Generative Recommendation</div>
+                <div class="pub-author"><strong>Binquan Wu (First Author)</strong></div>
+                <div class="pub-venue">
+                    <span class="badge badge-ccfa">CCF-A</span>
+                    <span class="badge badge-review">KDD - Under Review</span>
+                </div>
+                <p class="pub-desc">
+                    Generative recommendation models tend to generate semantically similar items while ignoring behavior-correlated ones. We propose a framework that unifies behavior modeling and semantic generation, introducing progressive chain-of-thought to bridge differences in representation space distribution and training objectives. Additionally, we leverage the GRPO algorithm with behavior-aware reward functions to enhance reasoning ability and behavioral alignment.
+                </p>
+            </div>
+        </div>
+
+        <div class="pub-card">
+            <div class="card">
+                <div class="pub-title">Learning Invariant User Interest for Out-of-Distribution Sequential Recommendation</div>
+                <div class="pub-author"><strong>Binquan Wu (First Author)</strong></div>
+                <div class="pub-venue">
+                    <span class="badge badge-q1">JCR Q1</span>
+                    <span class="badge badge-review">Neural Networks - Under Review</span>
+                </div>
+                <p class="pub-desc">
+                    Existing data augmentation methods rely on random perturbations to expand training sets and alleviate OOD issues, but often lead to loss or corruption of key semantic information. We introduce a "mask-then-generate" augmentation paradigm for automated data augmentation, and incorporate a conditional information bottleneck as a regularization term to guide the augmentation process.
+                </p>
+            </div>
+        </div>
+
+        <div class="pub-card">
+            <div class="card">
+                <div class="pub-title">Sequential Recommendation via Agent-based Irrelevancy Skipping</div>
+                <div class="pub-author">Third Author (Model Contributor)</div>
+                <div class="pub-venue">
+                    <span class="badge badge-q1">JCR Q1</span>
+                    <span class="badge badge-accepted">Neural Networks 2025 - Accepted</span>
+                </div>
+                <p class="pub-desc">
+                    User interaction sequences contain substantial irrelevant noise that constrains recommendation accuracy. We introduce a Long Short-Term Memory network with dynamic skip connections, enabling adaptive skipping of history items irrelevant to the user's next interaction intent, thereby more accurately capturing long-range dependencies while incorporating a personalization module to guide the skipping process.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="fade-in">
+        <h2 class="section-title">Experience</h2>
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Tencent WXG (Weixin Group) - Research Intern</div>
+                <span class="card-meta">Apr 2026 - Present</span>
+            </div>
+            <div class="card-subtitle">Currently Interning</div>
+            <div class="card-body">
+                <ul>
+                    <li>Working on <strong>Generative Recommendation</strong>.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">DeepWisdom - Algorithm Engineer Intern</div>
+                <span class="card-meta">Jul 2021 - Sep 2021</span>
+            </div>
+            <div class="card-subtitle">Decision Group</div>
+            <div class="card-body">
+                <ul>
+                    <li>Participated in the development of the <strong>AutoCTR</strong> automated modeling platform, which automates the entire pipeline of feature engineering, model selection, and hyperparameter optimization.</li>
+                    <li>Expanded the model operator and feature operator libraries; optimized feature operator time complexity, achieving approximately <strong>5% speed improvement</strong>.</li>
+                    <li>Researched cutting-edge developments in AutoML and automated hyperparameter optimization; built the team's internal knowledge base.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards -->
+    <section id="awards" class="fade-in">
+        <h2 class="section-title">Awards & Honors</h2>
+        <div class="awards-list">
+            <div class="award-item">
+                <span class="award-icon">🏆</span>
+                <div class="award-text">
+                    <strong>SCUT First-Class Scholarship & Merit Student</strong> (Multiple consecutive years)
+                </div>
+            </div>
+            <div class="award-item">
+                <span class="award-icon">🥇</span>
+                <div class="award-text">
+                    <strong>QQ Browser 2021 AI Algorithm Competition</strong> - Outstanding Team (Top 5), Automated Hyperparameter Tuning Track
+                </div>
+            </div>
+            <div class="award-item">
+                <span class="award-icon">🥈</span>
+                <div class="award-text">
+                    <strong>2021 MathorCup Big Data Competition</strong> - Silver Award (Rank 3 / 2654 teams)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Service -->
+    <section id="service" class="fade-in">
+        <h2 class="section-title">Professional Service</h2>
+        <div class="awards-list">
+            <div class="award-item">
+                <span class="award-icon">📋</span>
+                <div class="award-text">
+                    <strong>Program Committee / Reviewer</strong><br>
+                    International Conference on Learning Representations (ICLR)
+                </div>
+            </div>
+            <div class="award-item">
+                <span class="award-icon">📋</span>
+                <div class="award-text">
+                    <strong>Journal Reviewer</strong><br>
+                    IEEE Transactions on Knowledge and Data Engineering (TKDE)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Binquan Wu. Built with passion for research and recommendation systems.</p>
+    </footer>
+
+    <!-- Scroll Animation Script -->
+    <script>
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth nav highlight
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-links a');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 100;
+                if (scrollY >= sectionTop) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.style.color = '';
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.style.color = 'var(--accent)';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
